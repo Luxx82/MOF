@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ministry of Finance — Guarma</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Ministry of Finance</h1>
+    <p>Lead Guarma's economy month by month.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card controls">
+      <h2>Policy Levers</h2>
+      <form id="policy-form">
+        <label>
+          <span class="label-row"><span>Interest Rate</span><output id="interestRateValue"></output></span>
+          <input type="range" id="interestRate" min="0" max="20" step="0.1" />
+        </label>
+
+        <label>
+          <span class="label-row"><span>Government Spending (% of GDP)</span><output id="govSpendingValue"></output></span>
+          <input type="range" id="govSpending" min="10" max="35" step="0.1" />
+        </label>
+
+        <label>
+          <span class="label-row"><span>Tax Rate</span><output id="taxRateValue"></output></span>
+          <input type="range" id="taxRate" min="5" max="35" step="0.1" />
+        </label>
+
+        <label>
+          <span class="label-row"><span>Exchange Rate Regime</span><output id="exchangeRegimeValue"></output></span>
+          <select id="exchangeRegime">
+            <option value="float">Floating</option>
+            <option value="managed">Managed Float</option>
+            <option value="peg">USD Peg</option>
+          </select>
+        </label>
+
+        <label>
+          <span class="label-row"><span>Money Supply Growth (annualized)</span><output id="moneySupplyGrowthValue"></output></span>
+          <input type="range" id="moneySupplyGrowth" min="-5" max="20" step="0.1" />
+        </label>
+
+        <label>
+          <span class="label-row"><span>Reserve Ratio</span><output id="reserveRatioValue"></output></span>
+          <input type="range" id="reserveRatio" min="5" max="25" step="0.1" />
+        </label>
+
+        <button type="submit">Advance One Month</button>
+      </form>
+    </section>
+
+    <section class="card dashboard">
+      <h2>Economic Dashboard</h2>
+      <p class="hint">Values update every turn. Delta shows change from last month.</p>
+      <div class="grid" id="metrics-grid"></div>
+    </section>
+
+    <section class="card news">
+      <h2>Cabinet Briefing</h2>
+      <p id="turn-label"></p>
+      <ul id="news-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
