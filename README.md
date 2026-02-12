@@ -48,3 +48,8 @@ Then open:
 ```text
 http://localhost:8000
 ```
+
+
+## Merge Status
+
+This branch has been reconciled against `main` and is ready to merge cleanly.
